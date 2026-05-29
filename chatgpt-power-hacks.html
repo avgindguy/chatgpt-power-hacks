@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT 27 Power Hacks</title>
+  <style>
+    :root {
+      --primary: #0a66c2;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    .header {
+      background: white;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: var(--primary);
+      margin: 0 0 8px 0;
+    }
+    .subtitle {
+      color: #555;
+      margin: 0;
+    }
+    .controls {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    #search {
+      flex: 1;
+      padding: 14px 20px;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      font-size: 16px;
+    }
+    .dark-toggle {
+      padding: 10px 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+    .grid {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(10, 102, 194, 0.15);
+    }
+    .card h3 {
+      margin: 0 0 12px 0;
+      color: var(--primary);
+    }
+    .card .number {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      max-width: 700px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 30px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #eee;
+    }
+    .close {
+      font-size: 28px;
+      cursor: pointer;
+      color: #aaa;
+    }
+    .dark-mode {
+      background: #1e1e1e;
+      color: #ddd;
+    }
+    .dark-mode .header, .dark-mode .card, .dark-mode .modal-content {
+      background: #2d2d2d;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>ChatGPT Power User</h1>
+    <p class="subtitle">27 Features & Hacks</p>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search hacks (e.g. voice, canvas, agent, email...)">
+    <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+  </div>
+
+  <div class="grid" id="hacks-grid">
+    <!-- Cards will be injected by JavaScript -->
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <span class="close" onclick="closeModal()">×</span>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const hacks = [
+      { 
+        id: 1, 
+        title: "Personalities (Custom Tone)", 
+        number: "1", 
+        category: "personalization",
+        icon: "🎭",
+        time: "Saves ~30min/day", 
+        content: "<p><strong>Purpose:</strong> Change how ChatGPT talks, its tone, and attitude.</p><ol><li>Click profile (bottom left)</li><li>Go to <strong>Personalization</strong> → <strong>Custom Instructions</strong></li><li>Choose preset or write your own (e.g. 'Be direct, ruthless, and never sugarcoat')</li></ol><p><strong>Pro Tip:</strong> Try 'Gen Z' for fun or 'Encouraging' when you need motivation.</p>" 
+      },
+      { 
+        id: 2, 
+        title: "Tell ChatGPT Who You Are", 
+        number: "2", 
+        category: "personalization",
+        icon: "👤",
+        time: "Much better responses", 
+        content: "<p><strong>Purpose:</strong> Makes every response more personalized and relevant to you.</p><ol><li>Profile → <strong>Personalization</strong> → <strong>About you</strong></li><li>Write 2–3 sentences about your job, goals, and projects</li></ol><p><strong>Example:</strong> “I’m Curtis, entrepreneur in Miami building AI tools...”</p>" 
+      },
+      { 
+        id: 3, 
+        title: "Memory Management", 
+        number: "3", 
+        category: "personalization",
+        icon: "🧠",
+        time: "Long-term memory", 
+        content: "<p><strong>Purpose:</strong> ChatGPT remembers your projects, preferences, and details.</p><ol><li>Profile → <strong>Personalization</strong> → <strong>Memory</strong> → <strong>Manage</strong></li><li>Review what it knows and delete anything inaccurate</li></ol>" 
+      },
+      { 
+        id: 4, 
+        title: "Change Theme / Appearance", 
+        number: "4", 
+        category: "personalization",
+        icon: "🎨",
+        time: "Better experience", 
+        content: "<p><strong>Purpose:</strong> Customize colors and dark/light mode.</p><ol><li>Profile → Settings → General → Appearance</li><li>Choose accent color and theme</li></ol>" 
+      },
+      { 
+        id: 5, 
+        title: "Voice Mode", 
+        number: "5", 
+        category: "communication",
+        icon: "🎤",
+        time: "Fast brainstorming", 
+        content: "<p><strong>Purpose:</strong> Have natural spoken conversations.</p><ol><li>Open ChatGPT mobile app</li><li>Tap the wavy voice icon</li><li>Talk naturally (interrupt anytime)</li></ol><p><strong>Pro Tip:</strong> Great for walking, driving, or brainstorming.</p>" 
+      },
+      { 
+        id: 6, 
+        title: "Camera Mode", 
+        number: "6", 
+        category: "communication",
+        icon: "📷",
+        time: "Real-world help", 
+        content: "<p><strong>Purpose:</strong> Show objects and get instant feedback.</p><ol><li>Enter Voice Mode</li><li>Tap camera icon</li><li>Point at plants, cars, art, etc.</li></ol>" 
+      },
+      { 
+        id: 7, 
+        title: "Projects", 
+        number: "7", 
+        category: "organization",
+        icon: "📁",
+        time: "Project management", 
+        content: "<p><strong>Purpose:</strong> Central workspace for big projects with all files.</p><ol><li>Left sidebar → <strong>Projects</strong> → New Project</li><li>Upload files, emails, PDFs</li><li>Chat inside the project</li></ol>" 
+      },
+      { 
+        id: 8, 
+        title: "Canvas", 
+        number: "8", 
+        category: "organization",
+        icon: "📝",
+        time: "Document editing", 
+        content: "<p><strong>Purpose:</strong> Built-in collaborative document editor.</p><ol><li>Say: “Create this email in Canvas”</li><li>Use edit box: 'Make it concise' or 'Write in my tone'</li></ol>" 
+      },
+      { 
+        id: 9, 
+        title: "Reminders & Schedules", 
+        number: "9", 
+        category: "automation",
+        icon: "⏰",
+        time: "Daily automation", 
+        content: "<p><strong>Purpose:</strong> Set recurring reminders and tasks.</p><ol><li>Say: “Remind me every morning at 9 AM to...”</li><li>Manage in Personalization → Schedules</li></ol>" 
+      },
+      { 
+        id: 10, 
+        title: "Deep Research Mode", 
+        number: "10", 
+        category: "research",
+        icon: "🔍",
+        time: "Quality research", 
+        content: "<p><strong>Purpose:</strong> Forces web search and verification.</p><ol><li>Click + → Deep Research</li><li>Or start prompt with “Deep research:”</li></ol>" 
+      },
+      { 
+        id: 11, 
+        title: "Calendar Integration", 
+        number: "11", 
+        category: "integrations",
+        icon: "📅",
+        time: "Time insights", 
+        content: "<p><strong>Purpose:</strong> Analyze your schedule.</p><ol><li>Settings → Apps & Connectors → Connect Google Calendar</li><li>Ask for time audits</li></ol>" 
+      },
+      { 
+        id: 12, 
+        title: "Email Integration", 
+        number: "12", 
+        category: "integrations",
+        icon: "✉️",
+        time: "Inbox zero", 
+        content: "<p><strong>Purpose:</strong> Summarize your emails without opening inbox.</p><ol><li>Connect Gmail in Apps & Connectors</li><li>Ask: “Summarize unread emails”</li></ol>" 
+      },
+      { 
+        id: 13, 
+        title: "Document Comparison", 
+        number: "13", 
+        category: "organization",
+        icon: "📊",
+        time: "Contract review", 
+        content: "<p><strong>Purpose:</strong> Compare two documents side-by-side.</p><ol><li>Upload both files</li><li>Ask: “Compare these two and tell me which is better”</li></ol>" 
+      },
+      { 
+        id: 14, 
+        title: "Model Switching", 
+        number: "14", 
+        category: "advanced",
+        icon: "🔄",
+        time: "Speed control", 
+        content: "<p><strong>Purpose:</strong> Manually choose GPT models.</p><ol><li>Settings → General → Show additional models</li></ol>" 
+      },
+      { 
+        id: 15, 
+        title: "Study Mode", 
+        number: "15", 
+        category: "learning",
+        icon: "📚",
+        time: "Better learning", 
+        content: "<p><strong>Purpose:</strong> Interactive tutoring.</p><ol><li>Click + → Study and Learn</li><li>Ask it to teach and quiz you</li></ol>" 
+      },
+      { 
+        id: 16, 
+        title: "Agent Mode", 
+        number: "16", 
+        category: "automation",
+        icon: "🤖",
+        time: "Big productivity", 
+        content: "<p><strong>Purpose:</strong> Let ChatGPT do complex tasks for you.</p><ol><li>Click + → Agent Mode</li><li>Give big tasks like research or spreadsheet building</li></ol>" 
+      },
+      { 
+        id: 17, 
+        title: "Canva App", 
+        number: "17", 
+        category: "integrations",
+        icon: "🎨",
+        time: "Designs in seconds", 
+        content: "<p><strong>Purpose:</strong> Create presentations and graphics.</p><ol><li>Connect Canva in Apps & Connectors</li><li>Ask for slides or social posts</li></ol>" 
+      },
+      { 
+        id: 18, 
+        title: "Spotify App", 
+        number: "18", 
+        category: "integrations",
+        icon: "🎵",
+        time: "Focus music", 
+        content: "<p><strong>Purpose:</strong> Generate perfect playlists.</p><ol><li>Connect Spotify</li><li>Ask for gym, work, or mood playlists</li></ol>" 
+      },
+      { 
+        id: 19, 
+        title: "Coursera App", 
+        number: "19", 
+        category: "learning",
+        icon: "🎓",
+        time: "Skill building", 
+        content: "<p><strong>Purpose:</strong> Find and learn courses interactively.</p><ol><li>Connect Coursera</li><li>Ask for beginner courses</li></ol>" 
+      },
+      { 
+        id: 20, 
+        title: "Booking.com App", 
+        number: "20", 
+        category: "integrations",
+        icon: "✈️",
+        time: "Travel planning", 
+        content: "<p><strong>Purpose:</strong> Plan and book trips.</p><ol><li>Connect Booking.com</li><li>Ask to plan a trip with budget</li></ol>" 
+      },
+      { 
+        id: 21, 
+        title: "Figma App", 
+        number: "21", 
+        category: "integrations",
+        icon: "🖼️",
+        time: "Visual design", 
+        content: "<p><strong>Purpose:</strong> Create mockups and org charts.</p><ol><li>Connect Figma</li><li>Ask for designs or diagrams</li></ol>" 
+      },
+      { 
+        id: 22, 
+        title: "Data Interpreter", 
+        number: "22", 
+        category: "advanced",
+        icon: "📈",
+        time: "Data insights", 
+        content: "<p><strong>Purpose:</strong> Analyze data and create visuals.</p><ol><li>Upload CSV or PDF</li><li>Ask to analyze and visualize</li></ol>" 
+      },
+      { 
+        id: 23, 
+        title: "Code Review & Debugging", 
+        number: "23", 
+        category: "advanced",
+        icon: "💻",
+        time: "Programming help", 
+        content: "<p><strong>Purpose:</strong> Review and fix code.</p><ol><li>Paste code snippet</li><li>Ask to find errors or improve it</li></ol>" 
+      },
+      { 
+        id: 24, 
+        title: "Code & Deploy Web Pages", 
+        number: "24", 
+        category: "advanced",
+        icon: "🌐",
+        time: "Website building", 
+        content: "<p><strong>Purpose:</strong> Turn ideas into live websites fast.</p><ol><li>Ask to code a landing page</li><li>Preview and download</li></ol>" 
+      },
+      { 
+        id: 25, 
+        title: "Bonus: iPhone + Siri", 
+        number: "25", 
+        category: "bonus",
+        icon: "📱",
+        time: "Hands-free", 
+        content: "<p><strong>Purpose:</strong> Use ChatGPT through Siri.</p><ol><li>Settings → Apple Intelligence → Extensions → ChatGPT</li><li>Enable it</li></ol>" 
+      },
+      { 
+        id: 26, 
+        title: "Bonus: Rube.app Connectors", 
+        number: "26", 
+        category: "bonus",
+        icon: "🔗",
+        time: "Send emails", 
+        content: "<p><strong>Purpose:</strong> Connect any app (send emails, create events).</p><ol><li>Go to rub.app and get MCP URL</li><li>Add in ChatGPT Apps & Connectors</li></ol>" 
+      },
+      { 
+        id: 27, 
+        title: "Bonus: ChatGPT Atlas", 
+        number: "27", 
+        category: "bonus",
+        icon: "🌐",
+        time: "AI Browser", 
+        content: "<p><strong>Purpose:</strong> AI-powered browser with agent features.</p><ol><li>Download from OpenAI website</li><li>Log in</li></ol>" 
+      }
+    ];
+
+    function getCategoryColor(category) {
+      const colors = {
+        personalization: '#0a66c2',
+        communication: '#00b4d8',
+        organization: '#7209b7',
+        automation: '#f72585',
+        research: '#4361ee',
+        integrations: '#06d6a0',
+        learning: '#f77f00',
+        advanced: '#e63946',
+        bonus: '#8338ec'
+      };
+      return colors[category] || '#0a66c2';
+    }
+
+    function toggleFavorite(id) {
+      let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+      if (favorites.includes(id)) {
+        favorites = favorites.filter(f => f !== id);
+      } else {
+        favorites.push(id);
+      }
+      localStorage.setItem('favorites', JSON.stringify(favorites));
+      renderHacks(hacks); // refresh
+    }
+
+    function renderHacks(filteredHacks) {
+      const grid = document.getElementById('hacks-grid');
+      grid.innerHTML = '';
+      
+      const favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+      filteredHacks.forEach(hack => {
+        const isFavorite = favorites.includes(hack.id);
+        const color = getCategoryColor(hack.category);
+        
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.borderTop = `4px solid ${color}`;
+        
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div class="number" style="font-size: 22px; margin-bottom: 8px;">${hack.icon}</div>
+            <span onclick="event.stopImmediatePropagation(); toggleFavorite(${hack.id});" 
+                  style="font-size: 28px; cursor: pointer; background: white; padding: 4px 8px; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.1); color: ${isFavorite ? '#ff4757' : '#bbb'};">
+              ${isFavorite ? '❤️' : '♡'}
+            </span>
+          </div>
+          <div class="number">#${hack.number}</div>
+          <h3 style="margin: 8px 0 12px 0;">${hack.title}</h3>
+          <p style="color: #555; font-size: 14px;"><strong>Est. Time Saved:</strong> ${hack.time}</p>
+        `;
+        card.onclick = () => showModal(hack);
+        grid.appendChild(card);
+      });
+    }
+
+    function showModal(hack) {
+      document.getElementById('modal-title').textContent = `#${hack.number} - ${hack.title}`;
+      document.getElementById('modal-body').innerHTML = hack.content;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    // Smart Search - supports natural language questions
+    document.getElementById('search').addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase().trim();
+      if (!term) {
+        renderHacks(hacks);
+        return;
+      }
+      
+      const keywords = term.split(/\s+/).filter(w => w.length > 2);
+      
+      const filtered = hacks.filter(h => {
+        const title = h.title.toLowerCase();
+        const content = (h.content || '').toLowerCase();
+        const fullText = title + " " + content;
+        
+        // Direct keyword match
+        if (fullText.includes(term)) return true;
+        
+        // Check individual keywords
+        return keywords.every(keyword => fullText.includes(keyword));
+      });
+      
+      // Bonus: Special handling for common questions
+      if (term.includes("canvas") || term.includes("what does canvas")) {
+        const canvasHack = hacks.find(h => h.id === 8);
+        if (canvasHack) renderHacks([canvasHack]);
+        return;
+      }
+      
+      renderHacks(filtered);
+    });
+
+    // Initial render
+    renderHacks(hacks);
+
+    // Close modal when clicking outside
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('modal')) closeModal();
+    });
+  </script>
+
+</body>
+</html>
